@@ -1,0 +1,1015 @@
+/* ====================================================================== */
+/* === 1. VARIÁVEIS E BASE RESET ======================================== */
+/* ====================================================================== */
+
+:root {
+    --primary-blue: #0047AB; /* Azul escuro principal */
+    --secondary-blue: #003380; /* Azul escuro no hover/active */
+    --light-blue: #e6f0ff; /* Azul claro do item ativo do sidebar */
+    --background-gray: #f8f9fa; /* Fundo cinza claro da página */
+    --card-background: white;
+    --text-dark: #333;
+    --text-light: #6c757d;
+    --success-green: #3CB371; /* Verde moderno */
+    --danger-red: #FF6347; /* Vermelho moderno para despesas */
+    --input-bg-color: #f7f7f7;
+    --border-color: #ccc;
+}
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+body, #root {
+    background-color: var(--background-gray);
+    min-height: 100vh;
+}
+
+.page-layout {
+    display: flex;
+    min-height: 100vh;
+}
+
+/* ====================================================================== */
+/* === 2. SIDEBAR E BOTÃO 'NOVA' ======================================== */
+/* ====================================================================== */
+
+.sidebar-container {
+    width: 250px;
+    background-color: white;
+    padding: 20px 0;
+    box-shadow: 2px 0 5px rgba(0, 0, 0, 0.05);
+}
+
+/* 2.1. Wrapper do Botão e Dropdown */
+.new-transaction-wrapper {
+    position: relative; 
+    margin: 0 20px 30px 20px;
+}
+
+/* 2.2. Botão 'Nova' */
+.new-transaction-button {
+    background-color: var(--primary-blue);
+    color: white;
+    padding: 10px 20px;
+    border: none;
+    border-radius: 8px;
+    font-weight: bold;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    width: 100%;
+    transition: background-color 0.2s;
+}
+.new-transaction-button:hover {
+    background-color: var(--secondary-blue);
+}
+
+/* 2.3. Dropdown do Botão 'Nova' */
+.new-transaction-dropdown {
+    position: absolute; 
+    top: 100%; 
+    left: 0;
+    z-index: 50; 
+    background-color: var(--primary-blue); 
+    width: 100%;
+    border-radius: 8px;
+    margin-top: 5px; 
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+    padding: 5px 0;
+}
+.dropdown-item {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    padding: 10px 15px;
+    color: white; 
+    cursor: pointer;
+    transition: background-color 0.2s;
+}
+.dropdown-item:hover {
+    background-color: rgba(255, 255, 255, 0.15); 
+}
+
+/* 2.4. Links de Navegação */
+.sidebar-nav {
+    padding: 0 10px;
+}
+.nav-item {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    padding: 12px 15px;
+    margin: 8px 0;
+    cursor: pointer;
+    color: var(--text-light);
+    font-size: 1rem;
+    transition: background-color 0.2s, color 0.2s;
+}
+.nav-item:hover {
+    background-color: var(--light-blue);
+    color: var(--primary-blue);
+    border-radius: 8px;
+}
+.nav-item.active {
+    background-color: var(--light-blue);
+    color: var(--primary-blue);
+    font-weight: bold;
+    border-radius: 8px;
+}
+
+/* ====================================================================== */
+/* === 3. CONTEÚDO PRINCIPAL E RESUMO (Summary Cards) =================== */
+/* ====================================================================== */
+
+.main-content-area {
+    flex-grow: 1;
+    padding: 30px;
+    display: flex;
+    flex-direction: column;
+}
+
+.transactions-header-section h1 {
+    color: var(--text-dark);
+    margin-bottom: 20px;
+    font-size: 2rem;
+    font-weight: 500;
+}
+
+.summary-cards-container {
+    display: flex;
+    justify-content: space-between;
+    gap: 25px;
+}
+
+.summary-card {
+    flex: 1;
+    background-color: var(--card-background);
+    padding: 25px;
+    border-radius: 10px;
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+}
+
+.card-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    margin-bottom: 15px;
+}
+
+.summary-card h3 {
+    color: var(--text-light);
+    font-size: 1rem;
+    font-weight: normal;
+}
+
+.card-value {
+    font-size: 1.75rem;
+    font-weight: bold;
+    margin: 0;
+}
+
+.summary-card .income-icon {
+    color: var(--success-green);
+}
+
+.summary-card .expense-icon {
+    color: var(--danger-red);
+}
+
+
+/* ====================================================================== */
+/* === 4. TABELA E SELETOR DE MÊS ======================================= */
+/* ====================================================================== */
+
+.table-wrapper-card {
+    background-color: var(--card-background);
+    padding: 20px;
+    border-radius: 10px;
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.05);
+    margin-bottom: 30px;
+}
+
+/* Month Selector */
+.month-selector-container {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 20px;
+    padding: 15px 0;
+}
+
+.month-nav-button {
+    background: none;
+    border: 1px solid #ccc;
+    color: var(--primary-blue);
+    cursor: pointer;
+    font-size: 1rem;
+    padding: 5px 10px;
+    border-radius: 50%;
+    width: 35px;
+    height: 35px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: background-color 0.2s;
+}
+.month-nav-button:hover {
+    background-color: var(--light-blue);
+}
+
+.current-month-display {
+    font-weight: bold;
+    font-size: 1.1rem;
+    color: var(--text-dark);
+}
+
+/* Transaction List */
+.transaction-table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-top: 15px;
+}
+
+.transaction-table th, .transaction-table td {
+    padding: 12px 15px;
+    text-align: left;
+    border-bottom: 1px solid #eee;
+}
+
+.transaction-table th {
+    background-color: var(--background-gray);
+    color: var(--text-dark);
+    font-weight: 600;
+    text-transform: uppercase;
+    font-size: 0.85rem;
+}
+
+.expense-value {
+    color: var(--danger-red);
+    font-weight: 600;
+}
+
+.income-value {
+    color: var(--success-green);
+    font-weight: 600;
+}
+
+/* Ícones e Ações da Tabela */
+.status-icon {
+    font-size: 1rem;
+    margin-right: 5px;
+}
+
+.status-ok {
+    color: var(--success-green);
+}
+
+.status-warning {
+    color: var(--danger-red);
+}
+
+.actions-cell {
+    white-space: nowrap;
+}
+
+.action-button {
+    background: none;
+    border: none;
+    cursor: pointer;
+    margin-left: 8px;
+    color: var(--text-light);
+    transition: color 0.2s;
+}
+
+.action-button:hover {
+    color: var(--primary-blue);
+}
+
+.delete-button:hover {
+    color: var(--danger-red);
+}
+
+/* Tag de Categoria na Tabela */
+.category-name-tag {
+    padding: 6px 12px;
+    border-radius: 20px; /* Mais arredondado */
+    font-size: 0.85rem;
+    font-weight: 500;
+    color: white;
+    display: inline-block;
+    box-shadow: 0 1px 3px rgba(0,0,0,0.1);
+    min-width: 80px;
+    text-align: center;
+}
+
+
+/* ====================================================================== */
+/* === 5. MODAIS DE TRANSAÇÃO (Receita/Despesa/Categoria) ============= */
+/* ====================================================================== */
+
+/* 5.1. Base do Modal */
+.form-modal-overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background-color: rgba(0, 0, 0, 0.5);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    z-index: 1000;
+}
+
+.form-card {
+    background-color: var(--card-background);
+    padding: 30px;
+    border-radius: 12px;
+    box-shadow: 0 8px 30px rgba(0, 0, 0, 0.2);
+    width: 450px;
+    max-width: 90%;
+    position: relative; /* <-- Mantenha se precisar de posicionamento interno, mas o flex do pai deve centralizar */
+}
+
+.modal-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 25px;
+}
+
+.modal-header h2 {
+    flex-grow: 1;
+    text-align: center;
+    margin: 0;
+    color: var(--primary-blue);
+    font-size: 1.6rem;
+    font-weight: 700;
+}
+
+.modal-header .icon-back, .modal-header .icon-close {
+    cursor: pointer;
+    color: var(--text-dark);
+    font-size: 1.4rem;
+    transition: color 0.2s ease;
+}
+
+.modal-header .icon-close:hover, .modal-header .icon-back:hover {
+    color: var(--danger-red);
+}
+
+.modal-header .icon-back {
+    margin-right: 15px;
+    color: var(--primary-blue);
+}
+
+/* 5.2. Estilos Comuns de Formulário (Inputs e Botões) */
+label {
+    display: block;
+    margin-bottom: 5px;
+    font-weight: 600;
+    color: #444;
+    font-size: 0.95rem;
+}
+
+/* Botão Principal - Criar/Salvar */
+.create-button {
+    background-color: var(--primary-blue); /* Azul principal */
+    color: white;
+    padding: 12px 20px;
+    border: none;
+    border-radius: 8px; 
+    cursor: pointer;
+    font-size: 1rem;
+    font-weight: 600;
+    transition: background-color 0.3s ease, transform 0.2s ease;
+    box-shadow: 0 4px 10px rgba(0, 71, 171, 0.2);
+    width: 100%;
+    margin-top: 20px; 
+}
+.create-button:hover {
+    background-color: var(--secondary-blue);
+    transform: translateY(-2px);
+    box-shadow: 0 6px 15px rgba(0, 71, 171, 0.3);
+}
+.create-button:active {
+    transform: translateY(0);
+    box-shadow: 0 2px 5px rgba(0, 71, 171, 0.2);
+}
+.create-button:disabled {
+    background-color: #cccccc;
+    cursor: not-allowed;
+    box-shadow: none;
+    transform: none;
+}
+
+/* Botão Secundário (Mostrar Mais, por exemplo) */
+.secondary-button {
+    background-color: transparent;
+    color: var(--primary-blue);
+    padding: 10px 15px;
+    border: 2px solid var(--primary-blue);
+    border-radius: 8px;
+    cursor: pointer;
+    font-size: 0.95rem;
+    font-weight: 600;
+    transition: all 0.3s ease;
+    width: 100%;
+    margin-top: 15px;
+}
+.secondary-button:hover {
+    background-color: var(--light-blue);
+    color: var(--secondary-blue);
+    border-color: var(--secondary-blue);
+}
+
+
+/* ====================================================================== */
+/* === 6. ESTILOS DE FORMULÁRIO (Receita/Despesa) ======================= */
+/* ====================================================================== */
+
+/* Inputs e Selects Padrão */
+.styled-input, .styled-select {
+    width: 100%;
+    padding: 12px;
+    margin-top: 5px;
+    margin-bottom: 20px;
+    border: 1px solid var(--border-color);
+    border-radius: 8px;
+    font-size: 1rem;
+    box-sizing: border-box;
+    transition: border-color 0.2s ease, box-shadow 0.2s ease;
+    background-color: var(--card-background);
+}
+.styled-input:focus, .styled-select:focus {
+    border-color: var(--primary-blue);
+    box-shadow: 0 0 0 3px rgba(0, 71, 171, 0.2);
+    outline: none;
+}
+
+/* Estilo para Input de Valor (Com Símbolo R$) */
+.input-group {
+    display: flex;
+    align-items: center;
+    border: 1px solid var(--border-color);
+    border-radius: 8px;
+    margin-bottom: 20px;
+    padding: 0 10px;
+    transition: border-color 0.2s;
+}
+.input-group:focus-within {
+    border-color: var(--primary-blue);
+    box-shadow: 0 0 0 3px rgba(0, 71, 171, 0.2);
+}
+.currency-symbol {
+    font-size: 1rem;
+    color: var(--text-light);
+    margin-right: 5px;
+    font-weight: 600;
+}
+.input-group input {
+    /* Sobrescreve o estilo base */
+    border: none;
+    padding: 12px 0;
+    margin: 0;
+    border-radius: 0;
+    font-size: 1.2rem;
+    font-weight: bold;
+    background-color: transparent;
+}
+
+
+/* ====================================================================== */
+/* === 7. MODAIS DE CATEGORIA (Telacategoria.js) ======================== */
+/* ====================================================================== */
+
+.category-list-modal {
+    max-height: 80vh;
+    display: flex;
+    flex-direction: column;
+}
+
+.search-bar {
+    position: relative;
+    margin-bottom: 20px;
+}
+
+.search-bar .styled-input {
+    padding-left: 40px;
+    margin-bottom: 0;
+    background-color: var(--input-bg-color);
+}
+
+.search-bar::before {
+    content: '\f002'; /* Ícone de lupa (requer Font Awesome) */
+    font-family: 'Font Awesome 5 Free';
+    font-weight: 900;
+    position: absolute;
+    left: 15px;
+    top: 50%;
+    transform: translateY(-50%);
+    color: var(--text-light);
+    font-size: 1rem;
+}
+
+.category-list-section {
+    padding: 10px 0;
+    overflow-y: auto; /* Adiciona barra de rolagem se lista for longa */
+    flex-grow: 1;
+}
+
+.category-list-section h3 {
+    font-size: 1.1rem;
+    color: var(--text-dark);
+    margin-bottom: 15px;
+    padding-left: 10px;
+}
+
+.category-item-display {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 10px;
+    border-bottom: 1px solid #eee;
+    transition: background-color 0.2s ease;
+}
+
+.category-item-display:hover {
+    background-color: #f9f9f9;
+}
+
+.category-name-tag {
+    /* Estilo igual ao da Tabela, mas maior */
+    padding: 8px 15px;
+    border-radius: 20px;
+    font-size: 0.95rem;
+    font-weight: 500;
+    color: white;
+    display: inline-block;
+    min-width: 120px;
+    text-align: center;
+    box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+}
+
+.edit-icon-button {
+    background: none;
+    border: none;
+    color: var(--primary-blue);
+    cursor: pointer;
+    font-size: 1.1rem;
+    padding: 5px;
+    transition: color 0.2s ease, transform 0.2s ease;
+}
+
+.edit-icon-button:hover {
+    color: var(--secondary-blue);
+    transform: scale(1.1);
+}
+
+.delete-icon-button {
+    background: none;
+    border: none;
+    color: var(--danger-red);
+    cursor: pointer;
+    font-size: 1.1rem;
+    padding: 5px;
+    transition: color 0.2s ease, transform 0.2s ease;
+}
+
+.delete-icon-button:hover {
+    color: var(--secondary-blue);
+    transform: scale(1.1);
+}
+
+.modal-actions-footer {
+    padding-top: 15px;
+}
+
+
+/* ====================================================================== */
+/* === 8. MODAL CRIAÇÃO/EDIÇÃO/EXCLUSÃO DE CATEGORIA (Telacriacaocateg.js) ======= */
+/* ====================================================================== */
+
+.category-details-modal {
+    /* No Telacriacaocateg, precisamos dos inputs e botões padrão, mas com o design do toggle e paleta de cores */
+}
+
+/* Pré-visualização */
+.category-preview {
+    padding: 15px;
+    border-radius: 8px;
+    text-align: center;
+    font-size: 1.3rem;
+    font-weight: 600;
+    margin-bottom: 25px;
+    box-shadow: 0 4px 10px rgba(0,0,0,0.15);
+}
+
+/* Toggle Group para Despesa/Receita */
+.type-toggle-group {
+    display: flex;
+    border: 1px solid var(--border-color);
+    border-radius: 8px;
+    overflow: hidden;
+    margin-top: 8px;
+    margin-bottom: 25px;
+}
+
+.type-toggle-group .toggle-button {
+    flex: 1;
+    padding: 10px 15px;
+    border: none;
+    background-color: var(--input-bg-color);
+    color: var(--text-light);
+    font-size: 0.95rem;
+    font-weight: 500;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    outline: none;
+}
+
+.type-toggle-group .toggle-button:hover {
+    background-color: #e0e0e0;
+}
+
+.type-toggle-group .toggle-button.active {
+    color: white;
+    font-weight: 600;
+    box-shadow: inset 0 0 8px rgba(0, 0, 0, 0.2);
+}
+
+.type-toggle-group .toggle-button.active.despesa-active {
+    background-color: var(--danger-red);
+}
+
+.type-toggle-group .toggle-button.active.receita-active {
+    background-color: var(--success-green);
+}
+
+/* Paleta de Cores */
+.color-palette {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-top: 10px;
+    margin-bottom: 30px;
+    justify-content: flex-start;
+}
+
+.color-option {
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    cursor: pointer;
+    border: 3px solid transparent; 
+    transition: transform 0.2s ease, border-color 0.2s ease;
+    box-shadow: 0 2px 5px rgba(0,0,0,0.2);
+}
+
+.color-option:hover {
+    transform: scale(1.1);
+}
+
+.color-option.selected {
+    border-color: var(--primary-blue);
+    transform: scale(1.15);
+}
+
+.category-save-button {
+    margin-top: 0; 
+}
+
+/* ====================================================================== */
+/* === 9. NOTIFICAÇÕES ================================================== */
+/* ====================================================================== */
+
+.notification {
+    padding: 15px;
+    border-radius: 8px;
+    margin-bottom: 20px;
+    font-weight: 600;
+    text-align: center;
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+}
+
+.notification-success {
+    background-color: #d4edda; /* Verde claro */
+    color: #155724; /* Verde escuro */
+    border: 1px solid #c3e6cb;
+}
+
+.notification-error {
+    background-color: #f8d7da; /* Vermelho claro */
+    color: #721c24; /* Vermelho escuro */
+    border: 1px solid #f5c6cb;
+}
+
+/* ====================================================================== */
+/* === 10. dash ================================================== */
+/* ====================================================================== */
+
+.charts-row {
+  display: flex;
+  gap: 25px;
+  margin-top: 30px;
+  flex-wrap: wrap;
+}
+
+.chart-card {
+  flex: 1;
+  background-color: var(--card-background);
+  padding: 20px;
+  border-radius: 10px;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.05);
+  min-width: 300px;
+}
+
+
+.form-modal-overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background-color: rgba(0, 0, 0, 0.4); 
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 999; 
+}
+
+.icon-close {
+  font-size: 1.4rem;
+  color: var(--text-dark);
+  cursor: pointer;
+  transition: color 0.2s ease, transform 0.2s ease;
+}
+
+.icon-close:hover {
+  color: var(--danger-red); 
+  transform: scale(1.1);
+}
+/* ====================================================================== */
+/* === 11. RELATÓRIOS (TelaRelatorio.js) ================================ */
+/* ====================================================================== */
+
+.relatorio-title {
+    color: var(--text-dark);
+    margin-bottom: 20px;
+    font-size: 2rem;
+    font-weight: 500;
+}
+
+.relatorio-main-card {
+    background-color: var(--card-background);
+    padding: 30px;
+    border-radius: 12px;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
+    margin-top: 25px; /* Para separação dos Summary Cards */
+}
+
+/* Flex Container do Gráfico e Legenda */
+.relatorio-content-flex {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start; 
+    gap: 40px;
+    margin-top: 30px;
+    /* Adiciona responsividade básica para telas menores */
+    flex-wrap: wrap; 
+}
+
+.relatorio-chart-container {
+    flex: 2; /* Ocupa mais espaço */
+    min-width: 300px;
+    max-width: 65%;
+    height: 300px; 
+}
+
+/* Estilos para a Legenda Lateral de Categorias */
+.relatorio-category-legend {
+    flex: 1; /* Ocupa a lateral */
+    min-width: 250px;
+    padding-left: 20px;
+}
+
+.relatorio-category-legend h3 {
+    font-size: 1.2em;
+    font-weight: 600;
+    color: var(--text-dark);
+    margin-bottom: 20px;
+}
+
+.relatorio-legend-item {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 15px;
+    padding-bottom: 10px;
+    border-bottom: 1px solid #eee;
+}
+
+.relatorio-legend-icon-and-name {
+    display: flex;
+    align-items: center;
+    font-size: 0.95rem;
+    color: var(--text-dark);
+}
+
+.relatorio-legend-icon {
+    display: inline-block;
+    width: 12px;
+    height: 12px;
+    border-radius: 50%;
+    margin-right: 10px;
+}
+
+.relatorio-legend-values {
+    text-align: right;
+    font-size: 0.9em;
+}
+
+.relatorio-legend-values .value {
+    display: block;
+    font-weight: bold;
+    color: var(--text-dark);
+    margin-bottom: 2px;
+}
+
+.relatorio-legend-values .percentage {
+    display: block;
+    font-size: 0.85em;
+    /* A cor será aplicada inline com base na categoria */
+}
+
+/* Responsividade para a seção de relatórios */
+@media (max-width: 900px) {
+    .relatorio-content-flex {
+        flex-direction: column;
+        gap: 20px;
+    }
+    .relatorio-chart-container {
+        max-width: 100%;
+        width: 100%;
+    }
+    .relatorio-category-legend {
+        min-width: 100%;
+        padding-left: 0;
+    }
+}
+/* [NOVO] - Controles do Cabeçalho do Relatório (Seletor de Mês e Botões) */
+.relatorio-header-controls {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 30px; /* Mantém o mesmo espaçamento que o .relatorio-content-flex */
+}
+
+/* [NOVO] - Agrupador dos botões de exportação */
+.export-buttons-group {
+  display: flex;
+  gap: 10px; /* Espaçamento entre os botões */
+}
+
+/* [NOVO] - Estilo dos botões de exportação */
+.btn-exportar {
+  padding: 8px 15px;
+  font-size: 0.9em;
+  font-weight: 500;
+  border-radius: 6px;
+  /* Usando suas variáveis CSS para consistência */
+  border: 1px solid var(--border-color);
+  background-color: var(--card-background);
+  color: var(--text-dark);
+  cursor: pointer;
+  transition: all 0.2s ease-in-out;
+}
+
+.btn-exportar:hover {
+  background-color: var(--background-gray); /* Fica cinza claro no hover */
+  border-color: #adb5bd;
+}
+
+
+/* ====================================================================== */
+/* === 12. SEÇÃO DE FILTROS (TelaTransacoes.js) ========================= */
+/* ====================================================================== */
+
+/* Seção de filtros */
+.filters-section {
+  margin-bottom: 2rem;
+}
+
+.filters-section h2 {
+  font-size: 1.5rem;
+  font-weight: 700;
+  color: #0047AB;
+  margin-bottom: 1rem;
+}
+
+/* Container dos campos */
+.filters-section > div {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1rem;
+}
+
+/* Estilo geral para inputs e selects */
+.filters-section select,
+.filters-section input[type="date"],
+.filters-section input[type="number"] {
+  padding: 0.9rem 1rem;
+  border: 1px solid #d0d7e2;
+  border-radius: 12px;
+  font-size: 1rem;
+  background-color: #fff;
+  color: #333;
+  box-shadow: inset 0 1px 2px rgba(0, 0, 0, 0.04);
+  transition: border-color 0.3s ease, box-shadow 0.3s ease;
+  min-width: 160px;
+  flex: 1;
+}
+
+/* Foco elegante */
+.filters-section input:focus,
+.filters-section select:focus {
+  border-color: #007bff;
+  outline: none;
+  box-shadow: 0 0 0 4px rgba(0, 123, 255, 0.12);
+}
+
+/* Placeholder suave */
+.filters-section input::placeholder {
+  color: #999;
+  font-style: italic;
+}
+
+/* Botão de limpar filtros */
+.filters-section button {
+  padding: 0.8rem 1.2rem;
+  background-color: #007bff;
+  color: white;
+  border: none;
+  border-radius: 12px;
+  font-size: 1rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background-color 0.2s ease;
+  flex-shrink: 0;
+}
+
+.filters-section button:hover {
+  background-color: #0056b3;
+}
+.dashboard-vermais-container {
+  display: flex;
+  justify-content: center;
+  margin-top: 20px;
+}
+
+.dashboard-vermais-button {
+  background-color: #1E3A8A;
+  color: white;
+  border: none;
+  padding: 10px 20px;
+  font-weight: bold;
+  border-radius: 6px;
+  cursor: pointer;
+  transition: background-color 0.3s ease;
+}
+
+.dashboard-vermais-button:hover {
+  background-color: #2c4db3;
+}
+.relatorio-toggle-buttons {
+  display: flex;
+  gap: 10px;
+  margin: 20px 0;
+}
+
+.relatorio-toggle-buttons button {
+  padding: 8px 16px;
+  border: none;
+  background-color: #eee;
+  cursor: pointer;
+  border-radius: 6px;
+  font-weight: bold;
+}
+
+.relatorio-toggle-buttons button.ativo {
+  background-color: #1E3A8A;
+  color: white;
+}
+/* App.css - Adicione no final */
+.form-card {
+    /* Garante que o cartão do modal não fique muito grande em telas menores */
+    max-height: 90vh; 
+    overflow-y: auto; /* Adiciona scroll se o conteúdo for muito alto */
+    margin: auto; /* Esta propriedade ajuda o flexbox a centralizar melhor em alguns navegadores, embora seja redundante */
+}
